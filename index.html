@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#123f39">
+  <title>乡音新奏 · 地域交响创编台</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header><div class="wrap mast">
+    <a href="#studio" class="brand"><b>乡音</b>新奏</a>
+    <nav aria-label="主导航"><a href="#studio">创编台</a><a href="#library">地域曲库</a><a href="#about">项目介绍</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section id="studio">
+      <div class="headline"><h1>地域交响创编台</h1><p>调整五地风格的比重，让同一段乡音有不同的奏法。</p></div>
+      <div class="studio">
+        <section class="controls box" aria-label="地区选择">
+          <div class="row"><h2>地区权重</h2><button class="sub" id="reset">恢复默认</button></div>
+          <div id="sliders"></div>
+          <div class="row tally"><span>拖动时其他地区按比例调整</span><strong id="total">合计 100%</strong></div>
+          <div class="choices" id="presets"><button data-n="0">五地均衡</button><button data-n="1">水乡抒情</button><button data-n="2">村晚欢歌</button></div>
+          <button id="generate" class="cta">生成并播放</button>
+          <div id="status" role="status"></div>
+        </section>
+        <div class="right">
+          <section class="deck box" aria-label="作品播放器">
+            <div class="row"><span class="tiny">原创交响小品</span><span id="version" class="tiny"></span></div>
+            <div class="row tracktitle"><h2>山河乡韵</h2><span>80 BPM &nbsp; · &nbsp; 4/4 &nbsp; · &nbsp; 32 小节</span></div>
+            <div class="timeline"><div id="wave" aria-hidden="true"></div><input id="seek" type="range" min="0" max="96" step=".05" value="0" aria-label="播放位置"></div>
+            <div class="row times"><span id="elapsed">00:00</span><span id="now" aria-live="off"></span><span>01:36</span></div>
+            <div class="row player"><div class="buttons"><button id="restart" aria-label="从头开始" title="从头开始">↺</button><button id="play" aria-label="播放" title="播放"><span></span></button></div>
+              <div class="modes"><label for="mode">试听</label><select id="mode"><option value="all">全乐团</option><option value="theme">主旋律</option><option value="backing">纯伴奏</option><optgroup id="solos" label="单独听乐器"></optgroup></select></div>
+            </div>
+            <div id="chapters" aria-label="跳到乐段"></div>
+            <audio id="player" preload="auto"></audio>
+          </section>
+          <section class="box result">
+            <div class="row"><h2>乐句分布</h2><button id="variation" class="sub">换个变奏</button></div>
+            <div id="phrases" aria-label="每个色块为两小节，点击跳转"></div>
+            <div id="legend"></div>
+            <div class="row save"><strong>导出当前版本</strong><span id="saveMode"></span></div>
+            <div class="downloads"><button id="wav">音频 WAV</button><button id="mid">MIDI</button><button id="xml">总谱 MusicXML</button><a href="score/Shanhe.pdf" target="_blank" rel="noopener" id="pdf">默认谱 PDF ↗</a></div>
+          </section>
+        </div>
+      </div>
+      <p class="footnote">每两小节为一个乐句，共 16 句。色块显示本次编配的主导地区，点击即可定位。权重还会影响乐器力度。原作欣赏请到<a href="#library">地域曲库</a>。</p>
+    </section>
+    <section hidden id="library">
+      <div class="headline"><h1>地域曲库</h1><p>10 首乐团作品与 1 首民歌对照。原演出在央视网播放，12 秒原创示范可以离线试听。</p></div>
+      <div id="filters" class="choices" aria-label="按地区筛选"></div>
+      <div id="records"></div>
+      <p class="footnote">地区按音乐素材或传播传统归类。示范为本项目的原创乐句，与所列演出分别创作。网页不会下载或混剪原曲录音。</p>
+    </section>
+    <section hidden id="about">
+      <div class="headline"><h1>让孩子听见家乡的曲调</h1><p>乡音新奏 · 乡村振兴主题论坛实践作品</p></div>
+      <article class="box">
+        <h2>一节可以在村小上的音乐课</h2>
+        <p>老师先放一段家乡民歌，请学生哼出最熟悉的那一句。再把创编台切到主旋律，让孩子分辨笛子与提琴的声音。换到全乐团，同一段旋律有了怎样的变化？一台电脑、一对音箱就能完成这次合奏体验。</p>
+        <h2>让村晚排练用得上</h2>
+        <p>村文化站可请本地乐手比较几个版本，选出适合节目节奏的伴奏，导出音频用于排练。音乐教师可以用总谱调整调性和难度，保留适合现有乐手的声部。</p>
+        <h2>让讲述和创编获得报酬</h2>
+        <p>建议由学校或文化站邀请本地艺人示范唱腔、校正地域表达，提前约定课酬、署名和曲调使用范围。试点后，可以用实际开课次数、艺人获得的课酬和排练采用次数检验成效。以上为拟开展的实践，尚无收益统计。</p>
+        <h2>这段音乐是怎样写成的</h2>
+        <p>程序以五组手写旋律、和声和节奏规则生成 32 小节的原创作品。五地标签仅代表本次创编的听觉线索。音频、MIDI 与 MusicXML 来自同一份音符表。网页用本地采样近似演奏，竹笛声部用排箫音色模拟。录音、伴奏与曲谱均可离线生成。</p>
+        <p>默认 PDF 对应初始配比。改编后下载 MusicXML，用 MuseScore 打开即可另存为 PDF。选择乐器时导出的 WAV 与当前试听一致，MIDI 和总谱保留完整乐团。</p>
+        <p><a href="assets/MS-Basic-LICENSE.md" id="credits" target="_blank" rel="noopener">音色来源与授权</a>　<a href="#studio">返回创编台</a></p>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap">乡音新奏　 /　乡村振兴主题论坛实践作品</footer>
+  <audio id="study" preload="none"></audio>
+  <script src="src/compose.js"></script>
+  <script src="src/score.js"></script>
+  <script src="src/render.js"></script>
+  <script src="library/catalog.js"></script>
+  <script src="assets/samples.js"></script>
+  <script src="src/app.js"></script>
+</body></html>
