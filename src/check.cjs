@@ -1,10 +1,10 @@
 const assert=require('node:assert/strict'), fs=require('node:fs');
 for(const f of ['src/compose','src/score','src/render','library/catalog','assets/samples'])require('../'+f+'.js');
 const X=globalThis.XY;
-const bounds=[[62,88],[60,96],[58,88],[50,90],[34,72],[41,77],[54,82],[40,72],[38,55],[36,92],[55,100],[55,100],[55,96],[48,81],[36,78],[28,60]];
+const bounds=[[62,92],[60,96],[58,88],[50,90],[34,72],[41,77],[54,82],[40,72],[36,55],[36,92],[55,100],[55,100],[55,96],[48,81],[36,78],[28,60],[62,90],[50,92],[28,52],[40,72],[50,81],...[36,38,49,76,54].map(n=>[n,n])];
 let count=0;
-function check(w,s){
-  const song=X.compose(w,s),p=X.parts.map(()=>Array(256).fill(null)),chs=new Set;
+function check(w,s,q=true,f=-1){
+  const song=X.compose(w,s,q,f),p=X.parts.map(()=>Array(256).fill(null)),chs=new Set;
   assert.equal(song.weights.reduce((a,b)=>a+b),100);
   assert.equal(song.route.length,16);
   for(let i=0;i<5;i++)assert(Math.abs(song.route.filter(r=>r===i).length-16*song.weights[i]/100)<1.00001);
@@ -16,20 +16,20 @@ function check(w,s){
     for(let j=e.t;j<e.t+e.d;j++){
       assert(!p[e.p][j],'overlap '+JSON.stringify(e));
       p[e.p][j]=e;
-      const key=[X.parts[e.p].channel,e.n,j].join('/');
+      const key=[X.parts[e.p].port,X.parts[e.p].channel,e.n,j].join('/');
       assert(!chs.has(key),'MIDI overlap '+JSON.stringify(e));
       chs.add(key);
     }
   }
   for(let m=0;m<32;m++)assert(song.events.some(e=>e.m===m&&e.role==='theme'));
   const xml=X.xml(song),midi=X.midi(song);
-  assert.equal(xml.match(/<part id=/g).length,16);
-  assert.equal(xml.match(/<measure number=/g).length,512);
+  assert.equal(xml.match(/<part id=/g).length,26);
+  assert.equal(xml.match(/<measure number=/g).length,832);
   for(const z of xml.matchAll(/<measure number="\d+">([\s\S]*?)<\/measure>/g)){
     assert.equal([...z[1].matchAll(/<duration>(\d+)<\/duration>/g)].reduce((a,b)=>a+Number(b[1]),0),8);
   }
-  assert.equal(xml.match(/<pitch>/g).length,song.events.length);
-  assert.equal(midi[11],17);count++;
+  assert.equal(xml.match(/<(?:pitch|unpitched)>/g).length,song.events.length);
+  assert.equal(midi[11],27);count++;
 }
 for(let i=0;i<5;i++){
   for(let s=0;s<4;s++)check(X.regions.map((_,j)=>i===j?100:0),s);
@@ -42,13 +42,34 @@ const song=X.compose();check(X.defaults,0);
 assert.equal(X.xml(song),fs.readFileSync(__dirname+'/../score/Shanhe.musicxml','utf8'));
 assert.deepEqual(X.midi(song),new Uint8Array(fs.readFileSync(__dirname+'/../score/Shanhe.mid')));
 const clips=globalThis.XY_CATALOG;
-assert.equal(new Set(clips.map(t=>t.url)).size,10);
-assert(X.regions.every((_,i)=>clips.filter(t=>t.r===i).length===2));
-for(const mode of ['all','theme','backing',...X.parts.map((_,i)=>'p'+i)]){
+assert.equal(new Set(clips.map(t=>t.url)).size,50);
+assert(X.regions.every((_,i)=>clips.filter(t=>t.r===i).length===10));
+const clipsSeen=new Set(),themes=new Set();
+for(const t of clips){
+  const w=X.regions.map((_,i)=>i===t.r?100:0);
+  check(w,0,false,t.index);
+  const study=X.compose(w,0,false,t.index);
+  assert.equal(study.refs[0],t.index);
+  assert.equal(study.lead[0],t.lead);
+  assert(study.route.every(i=>i===t.r));
+  clipsSeen.add(JSON.stringify(study.events.filter(e=>e.m<4)));
+}
+assert.equal(clipsSeen.size,50);
+for(let r=0;r<5;r++){
+  const w=X.regions.map((_,i)=>i===r?100:0);
+  const theme=X.compose(w).events.filter(e=>e.role==='theme'&&e.m<8);
+  themes.add(theme.map(e=>e.n+'+'+e.d).join(','));
+}
+assert.equal(themes.size,5);
+assert.deepEqual(X.compose().events.filter(e=>e.role==='theme'&&e.m===12).map(e=>e.n),[71,71,74,76,79,79,76,74]);
+assert.equal(song.events.filter(e=>e.p===7&&e.m<20).length>12,true);
+assert.equal(song.events.filter(e=>e.p===18&&e.m<20).length>12,true);
+for(const mode of ['all','theme','backing','brass','folk','perc',...X.parts.map((_,i)=>'p'+i)]){
   const snd=X.render(song,mode);
   assert.equal(snd.L.length,96*snd.rate);
   assert(snd.L.every(Number.isFinite)&&snd.R.every(Number.isFinite));
   assert(snd.L.some(v=>Math.abs(v)>.05));
   assert.equal(X.wav(snd).length,44+4*96*snd.rate);
 }
-console.log(count+' scores, 505 slider states, 10 references and 19 audio modes passed.');
+console.log(count+' scores, 505 slider states, 50 distinct references and 32 audio modes passed.');
+

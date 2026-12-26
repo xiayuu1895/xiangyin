@@ -20,11 +20,15 @@
     di:[.017,.115,13,0],fl:[.026,.135,7,0],ob:[.026,.13,4,0],cl:[.034,.135,3,0],
     bn:[.037,.14,2,0],hn:[.051,.20,2,0],tp:[.026,.15,4,0],tb:[.038,.18,2,0],
     ti:[.002,1.1,0,.23],hp:[.002,.95,0,1.56],so:[.027,.16,8,0],vn:[.038,.21,1.5,0],
-    va:[.05,.21,1,0],vc:[.04,.19,2,0],cb:[.046,.19,1,0]
+    va:[.05,.21,1,0],vc:[.04,.19,2,0],cb:[.046,.19,1,0],
+    er:[.037,.19,21,0],yq:[.001,.72,0,1.32],tu:[.046,.21,1,0],eu:[.042,.18,5,0],sx:[.03,.16,9,0],
+    bd:[.001,.72,0,.7],sn:[.001,.26,0,.92],cy:[.002,1.91,0,.5],wb:[.001,.14,0,.72],ta:[.001,.24,0,.65]
   };
   function voice(e,L,R,step,offset){
     const part=X.parts[e.p],{key,pan,gain}=part;
-    const {base,cents,loop,end,rms,f}=sample(key,e.n);
+    const drum=!!part.drum;
+    const source=key==='er'?'so':key==='eu'?'tu':key;
+    const {base,cents,loop,end,rms,f}=sample(source,e.n);
     const [attack,rel,vib,decay]=profiles[key],pluck=decay!==0,solo=e.role==='theme';
     const start=Math.round((e.t-offset)*step*rate);
     const len=e.d*step*rate,stacc=e.art==='staccato';
@@ -32,26 +36,35 @@
     const release=rate*(stacc?.068:rel);
     const count=Math.min(L.length-start,Math.ceil(hold+release));
     const a=Math.min(rate*attack,len*.22);
-    const amp=(e.v/92)**1.45*gain*(solo?1.08:1)*(e.art==='accent'?1.16:1)*.087/Math.max(.105,rms);
+    const amp=(e.v/92)**1.45*gain*(solo?1.08:1)*(e.art==='accent'?1.16:1)*.087/Math.max(drum?.19:.105,rms);
     const left=Math.sqrt(.5-pan*.36)*amp,right=Math.sqrt(.5+pan*.36)*amp;
-    const speed=2**((e.n-base+cents*.01+(e.p===12?-.032:0))/12);
-    const vibrato=vib*.00057762, port=key==='di'?.011:solo?.004:0;
+    const speed=drum?1:2**((e.n-base+cents*.01+(e.p===12?-.032:0))/12);
+    const vibrato=vib*.00057762, port=key==='er'?(solo?.042:.019):key==='di'?.011:solo?.004:0;
     const freq=2*Math.PI*(4.75+e.n%5*.17)/rate;
     const damp=decay?Math.exp(-decay/rate):1;
-    const alpha=key==='tp'||key==='ob'||key==='so'?.44:key==='cb'||key==='ti'?.32:.73;
-    let idx=0,level=1,lp=0,det=0;
+    const alpha=key==='yq'?.33:key==='er'?.63:key==='tu'?.215:key==='eu'?.33:key==='sx'?.42:key==='tp'||key==='ob'||key==='so'?.44:key==='cb'||key==='ti'?.32:.73;
+    let idx=0,level=1,lp=0,det=0,prev=0,res=0;
+    // Bow scoop and a resonant midrange for the erhu approximation. Euph. has a gentler attack.
+    const form=key==='er'?.063:key==='eu'?.021:0, center=key==='er'?1460:730;
+    const coef=1.83*Math.cos(2*Math.PI*center/rate);
     for(let i=0;i<count;i++){
       if(!(i&31))det=vibrato*Math.min(1,i/(rate*.34))*Math.sin(i*freq+e.t)-port*Math.max(0,1-i/(rate*.075));
       const k=idx|0;
       lp+=alpha*(f[k]+(idx-k)*(f[k+1]-f[k])-lp);
       const tail=i>hold?(1-(i-hold)/release)**2:1;
       const motion=pluck?1:.90+.10*(1-Math.abs(i/hold*2-1));
-      const v=lp*level*Math.min(1,i/a)*tail*motion;
+      let tone=lp;
+      if(form){
+        const cur=lp+coef*res-.8464*prev;
+        tone=(key==='er'?.81:.82)*lp+form*(cur-prev);
+        prev=res;res=cur;
+      }
+      const v=tone*level*Math.min(1,i/a)*tail*motion;
       L[start+i]+=v*left;R[start+i]+=v*right;
       level*=damp;
       idx+=speed*(1+det);
       if(idx>=end){
-        if(key==='ti')break;
+        if(key==='ti'||drum)break;
         idx-=end-loop;
       }
     }
@@ -81,7 +94,8 @@
     const step=30/song.bpm,length=Math.round(bars*8*step*rate);
     const L=new Float32Array(length),R=new Float32Array(length);
     const included=e=>mode==='all'||mode==='theme'&&e.role==='theme'||
-      mode==='backing'&&!['theme','double'].includes(e.role)||mode==='p'+e.p;
+      mode==='backing'&&!['theme','double'].includes(e.role)||mode==='p'+e.p||mode==='brass'&&[7,18,19].includes(e.p)||
+      mode==='folk'&&[0,16,17].includes(e.p)||mode==='perc'&&(e.p===8||X.parts[e.p].drum);
     for(const e of song.events)if(e.m>=first&&e.m<first+bars&&included(e))voice(e,L,R,step,first*8);
     const bus=new Float32Array(length);
     for(let i=0;i<length;i++)bus[i]=(L[i]+R[i])*.5;
@@ -109,3 +123,4 @@
   }
   Object.assign(X,{render,wav});
 })(globalThis.XY);
+
