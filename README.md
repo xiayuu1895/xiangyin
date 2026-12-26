@@ -1,24 +1,30 @@
 # 乡音新奏
 
-## [▶ 开始使用 · 浏览器在线体验](https://xiayuu1895.github.io/xiangyin/)
+## [▶ 打开乡音新奏 · 在线创编](https://xiayuu1895.github.io/xiangyin/index.html#studio)
 
-**点上方「开始使用」即可在浏览器里直接创编、试听和导出，无需下载。** 若打不开在线页，请在本仓库 [index.html](index.html) 文件页右上角点向下箭头 ↓（Download raw file），双击下载后本地打开——只需这一个文件，断网也能播放和生成总谱。
+[直接进入曲库](https://xiayuu1895.github.io/xiangyin/index.html#library)　·　[项目介绍](https://xiayuu1895.github.io/xiangyin/index.html#about)　·　[下载离线版 ZIP](https://github.com/xiayuu1895/xiangyin/archive/refs/heads/main.zip)
+
+**在线演示**　点击上方「在线创编」，调整地区权重，选择「生成并播放」。
+
+**离线演示**　如果现场网络不稳定，下载 ZIP 并解压，双击 `xiangyin-main/index.html`。单独下载网页时，打开 [index.html 文件页](https://github.com/xiayuu1895/xiangyin/blob/main/index.html)，点击右上角的向下箭头「Download raw file」。下载的网页可独立运行。
 
 **把家乡的音乐带进村小课堂和村晚排练。** 一台电脑就能让学生听同一支旋律从独奏变成合奏，也能让村民自行调整伴奏、导出乐谱。项目希望村文化站邀请本地艺人有偿示范、共同编曲，让孩子在学校里听见熟悉的乡音，也让讲述乡音的人得到署名和报酬。
 
 ## 成果参考
 
+以下 MP3 和 PDF 为 1 分 36 秒的课堂短版。请在创编台导出当前长版的 WAV、MIDI 和 MusicXML。
+
 [交响小品《山河乡韵》](audio/Shanhe.mp3) · [主旋律](audio/Theme.mp3) · [排练伴奏](audio/Backing.mp3) · [乐团总谱](score/Shanhe.pdf) · [地域曲库](library/README.md)
 
-《山河乡韵》全长 4 分 48 秒（96 小节）。五个乐段各为原先三倍长度。用五个地区的滑块确定配比，点击「生成并播放」。在「试听」里切换低铜管、民族乐器、打击乐、独奏或伴奏。播放条下的乐段名和「乐句定位」都可以跳转。
+网页版《山河乡韵》全长 4 分 48 秒（96 小节）。下方时间表对应网页版。用五个地区的滑块确定配比，点击「生成并播放」。在「试听」里切换低铜管、民族乐器、打击乐、独奏或伴奏。播放条下的乐段名和「乐句定位」都可以跳转。
 
 | 时间 | 乐段 | 推荐听法 |
 | --- | --- | --- |
 | 00:00 | 晨雾 | 二胡、竹笛先后进入，听长号与大号怎样铺底 |
-| 01:00 | 乡音 | 在全乐团与低铜管组之间切换，听低音声部怎样连接和弦 |
-| 02:00 | 隔岸 | 二胡、中音萨克斯与扬琴轮流接句，比较不同地区的句法 |
+| 00:36 | 乡音 | 在全乐团与低铜管组之间切换，听低音声部怎样连接和弦 |
+| 01:48 | 隔岸 | 二胡、中音萨克斯与扬琴轮流接句，比较不同地区的句法 |
 | 03:00 | 丰年 | 听定音鼓、大鼓、小军鼓、吊镲、木鱼、铃鼓合奏 |
-| 04:00 | 月归 | 听主奏回到主音，低音收束 |
+| 04:12 | 月归 | 听主奏回到主音，低音收束 |
 
 ## 五地创编
 
@@ -57,14 +63,14 @@
 
 | 路径 | 用途 |
 | --- | --- |
-| [index.html](index.html) | 可独立使用的应用，已内嵌音色、曲库、授权说明和默认 PDF |
-| [audio](audio/) | 默认编配的三种音频 |
+| [index.html · 打开应用](https://xiayuu1895.github.io/xiangyin/index.html#studio) | 可独立使用的应用，已内嵌音色、曲库、授权说明和短版 PDF |
+| [audio](audio/) | 课堂短版的三种音频 |
 | [score](score/) | [PDF 总谱](score/Shanhe.pdf)、[MusicXML](score/Shanhe.musicxml)、[MIDI](score/Shanhe.mid) |
 | [library](library/) | 50 首演出资料、创编参数及 10 段课堂示范 MP3 |
 | [src](src/) | 网页模板、生成与渲染代码、导出、打包和测试脚本 |
 | [assets](assets/) | MS Basic 采样及[授权说明](assets/MS-Basic-LICENSE.md) |
 
-网页、MusicXML、MIDI 来自同一份音符事件表。默认 PDF 固定对应初始版本，其他编配请导出 MusicXML 并用 MuseScore 打开。WAV 保存当前试听模式。MIDI 使用两个端口和 26 条乐器轨，播放软件须支持多端口。二胡以独奏提琴采样加滑音、共振与揉弦模拟，竹笛使用排箫采样，上低音号由大号采样调音，扬琴使用击弦琴采样。现场演出前请乐手复核音域、指法与换气。
+网页、MusicXML、MIDI 来自同一份音符事件表。附带的 PDF 对应课堂短版，长版与自选编配请导出 MusicXML 并用 MuseScore 打开。WAV 保存当前试听模式。MIDI 使用两个端口和 26 条乐器轨，播放软件须支持多端口。二胡以独奏提琴采样加滑音、共振与揉弦模拟，竹笛使用排箫采样，上低音号由大号采样调音，扬琴使用击弦琴采样。现场演出前请乐手复核音域、指法与换气。
 
 维护时在项目根目录用 Node.js 20 或以上版本运行以下命令，无需额外 npm 包。
 
