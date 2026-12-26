@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#00468c">
+  <title>乡音新奏 · 地域交响创编台</title>
+  <link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+  <header><div class="wrap mast">
+    <a href="#studio" class="brand"><b>乡音</b>新奏</a>
+    <nav aria-label="主导航"><a href="#studio">创编台</a><a href="#library">地域曲库 <small>50</small></a><a href="#about">项目介绍</a></nav>
+  </div></header>
+  <main class="wrap">
+    <section id="studio">
+      <div class="headline"><h1>地域交响创编台</h1><p>调节五地权重，听家乡的旋律走进交响乐团。</p></div>
+      <div class="studio">
+        <section class="controls box" aria-label="地区选择">
+          <div class="row"><h2>地区权重</h2><button class="sub" id="reset">恢复默认</button></div>
+          <div id="sliders"></div>
+          <div class="row tally"><span>拖动时其他地区按比例调整</span><strong id="total">合计 100%</strong></div>
+          <div class="choices" id="presets"><button data-n="0">五地均衡</button><button data-n="1">水乡抒情</button><button data-n="2">村晚欢歌</button></div>
+          <div class="checks"><label><input id="quote" type="checkbox" checked> 加入《茉莉花》主题</label><span>3 / 32 小节</span></div>
+          <div id="picked" hidden><span id="anchor"></span><button id="unpin" class="sub">取消选曲</button></div>
+          <button id="generate" class="cta">生成并播放</button>
+          <div id="status" role="status"></div>
+        </section>
+        <div class="right">
+          <section class="deck box" aria-label="作品播放器">
+            <div class="row"><span class="tiny">民乐交响小品</span><span id="version" class="tiny"></span></div>
+            <div class="row tracktitle"><h2>山河乡韵</h2><span>80 BPM &nbsp; · &nbsp; 4/4 &nbsp; · &nbsp; 32 小节</span></div>
+            <div class="timeline"><input id="seek" type="range" min="0" max="96" step=".05" value="0" aria-label="播放位置"></div>
+            <div id="chapters" aria-label="乐段起点"></div>
+            <div class="row times"><span id="elapsed">00:00</span><span id="now" aria-live="off"></span><span>01:36</span></div>
+            <div class="row player"><div class="buttons"><button id="restart" aria-label="从头开始" title="从头开始">↺</button><button id="play" aria-label="播放" title="播放"><span></span></button></div>
+              <div class="modes"><label for="mode">试听</label><select id="mode"><option value="all">全乐团</option><option value="theme">主旋律</option><option value="backing">纯伴奏</option><option value="brass">低铜管组</option><option value="folk">民族乐器组</option><option value="perc">打击乐组</option><optgroup id="solos" label="单独听乐器"></optgroup></select></div>
+            </div>
+            <audio id="player" preload="auto"></audio>
+          </section>
+          <section class="box result">
+            <div class="row"><h2>当前编配</h2><button id="variation" class="sub">换个变奏</button></div>
+            <div class="phrase-row"><label for="phrases">乐句定位</label><select id="phrases" aria-label="跳转到乐句"></select></div>
+            <div id="cue"></div>
+            <div id="legend"></div>
+            <div class="row save"><strong>导出当前版本</strong><span id="saveMode"></span></div>
+            <div class="downloads"><button id="wav">音频 WAV</button><button id="mid">MIDI</button><button id="xml">总谱 MusicXML</button><a href="score/Shanhe.pdf" target="_blank" rel="noopener" id="pdf">默认谱 PDF ↗</a></div>
+          </section>
+        </div>
+      </div>
+      <p class="footnote">每两小节为一句。拖动播放条或点击乐段名可跳转。想比较同一首曲子的不同配器，请在试听菜单中切换乐器组。更多作品见<a href="#library">地域曲库</a>。</p>
+    </section>
+    <section hidden id="library">
+      <div class="headline"><h1>地域曲库</h1><p>五个地区，各选十首。听 12 秒编配示范，或选一首作为新作品的开头。</p></div>
+      <div class="filterline"><div id="filters" class="choices" aria-label="按地区筛选"></div><input id="search" type="search" placeholder="搜索曲名、地区或乐器" aria-label="搜索曲名、地区或乐器"></div>
+      <p id="found" role="status"></p>
+      <div id="records"></div>
+      <p class="footnote">地区按音乐素材或传播脉络归类。每首对应一段独立创作的编配示范。原演出需联网，示范与创编可离线使用。</p>
+    </section>
+    <section hidden id="about">
+      <div class="headline"><h1>让孩子听见家乡的曲调</h1><p>乡音新奏 · 乡村振兴主题论坛实践作品</p></div>
+      <article class="box">
+        <h2>一节可以在村小上的音乐课</h2>
+        <p>老师先放一段家乡民歌，请学生哼出最熟悉的那一句。再把创编台切到主旋律，让孩子分辨笛子与提琴的声音。换到全乐团，同一段旋律有了怎样的变化？一台电脑、一对音箱就能完成这次合奏体验。</p>
+        <h2>让村晚排练用得上</h2>
+        <p>村文化站可请本地乐手比较几个版本，选出适合节目节奏的伴奏，导出音频用于排练。音乐教师可以用总谱调整调性和难度，保留适合现有乐手的声部。</p>
+        <h2>让讲述和创编获得报酬</h2>
+        <p>建议由学校或文化站邀请本地艺人示范唱腔、校正地域表达，提前约定课酬、署名和曲调使用范围。试点后，可以用实际开课次数、艺人获得的课酬和排练采用次数检验成效。以上为拟开展的实践，尚无收益统计。</p>
+        <h2>这段音乐是怎样写成的</h2>
+        <p>为 50 首参考作品各写一个音型，按权重分配 16 个乐句。每个地区有自己的和声顺序、句法、主奏和打击节奏。以西北为主时，低铜管强调重拍。以华南为主时，扬琴与铃鼓错开强拍。地区标签只描述本次编配，无法概括各地传统。</p>
+        <p>默认在第 13–15 小节引入江苏民歌《茉莉花》的旋律动机，重新安排节奏与配器，约占全曲 9.4%。取消勾选可听完全原创的版本。曲库试听不引用该片段。创编使用本地规则和采样，无需上传录音。</p>
+        <p>二胡以独奏提琴采样配合滑音、共振与揉弦模拟，扬琴使用击弦琴采样，竹笛使用排箫采样，上低音号用大号音区与滤波近似。谱面按标注乐器编写。</p>
+        <p>音频、MIDI 和乐谱共用一份音符表。默认 PDF 对应初始配比。改编后下载 MusicXML，用 MuseScore 打开即可另存为 PDF。选择乐器时导出的 WAV 与当前试听一致，MIDI 和总谱保留完整乐团。</p>
+        <p><a href="assets/MS-Basic-LICENSE.md" id="credits" target="_blank" rel="noopener">音色来源与授权</a>　<a href="#studio">返回创编台</a></p>
+      </article>
+    </section>
+  </main>
+  <footer class="wrap">乡音新奏　 /　乡村振兴主题论坛实践作品　 ·　离线版 2.0</footer>
+  <audio id="study" preload="none"></audio>
+  <script src="src/compose.js"></script>
+  <script src="src/score.js"></script>
+  <script src="src/render.js"></script>
+  <script src="library/catalog.js"></script>
+  <script src="assets/samples.js"></script>
+  <script src="src/app.js"></script>
+</body></html>
+
