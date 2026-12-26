@@ -55,7 +55,6 @@
           body+='<attributes><divisions>2</divisions><key><fifths>'+({2:3,7:2,9:4}[trans]||(p.drum?0:1))+'</fifths></key><time><beats>4</beats><beat-type>4</beat-type></time><clef><sign>'+p.clef+'</sign><line>'+({G:2,F:4,C:3,percussion:2}[p.clef])+'</line></clef>'+(p.drum?'<staff-details><staff-lines>1</staff-lines></staff-details>':'')+(trans?'<transpose>'+transpose[trans]+'</transpose>':'')+'</attributes>';
           if(!i)body+='<direction placement="above"><direction-type><metronome><beat-unit>quarter</beat-unit><per-minute>'+song.bpm+'</per-minute></metronome></direction-type><sound tempo="'+song.bpm+'"/></direction>';
         }
-        if(i===0&&song.quote&&m===12)body+='<direction placement="above"><direction-type><words>茉莉花 · 主题变奏</words></direction-type></direction>';
         const sec=X.sections.findIndex(([n])=>n===m);
         if(i===0&&sec>=0)body+='<direction placement="above"><direction-type><rehearsal font-size="10" enclosure="rectangle">'+String.fromCharCode(65+sec)+' '+X.sections[sec][1]+'</rehearsal></direction-type></direction>';
         if(notes.length){

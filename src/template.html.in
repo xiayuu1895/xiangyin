@@ -21,7 +21,6 @@
           <div id="sliders"></div>
           <div class="row tally"><span>拖动时其他地区按比例调整</span><strong id="total">合计 100%</strong></div>
           <div class="choices" id="presets"><button data-n="0">五地均衡</button><button data-n="1">水乡抒情</button><button data-n="2">村晚欢歌</button></div>
-          <div class="checks"><label><input id="quote" type="checkbox" checked> 加入《茉莉花》主题</label><span>3 / 32 小节</span></div>
           <div id="picked" hidden><span id="anchor"></span><button id="unpin" class="sub">取消选曲</button></div>
           <button id="generate" class="cta">生成并播放</button>
           <div id="status" role="status"></div>
@@ -29,10 +28,10 @@
         <div class="right">
           <section class="deck box" aria-label="作品播放器">
             <div class="row"><span class="tiny">民乐交响小品</span><span id="version" class="tiny"></span></div>
-            <div class="row tracktitle"><h2>山河乡韵</h2><span>80 BPM &nbsp; · &nbsp; 4/4 &nbsp; · &nbsp; 32 小节</span></div>
-            <div class="timeline"><input id="seek" type="range" min="0" max="96" step=".05" value="0" aria-label="播放位置"></div>
+            <div class="row tracktitle"><h2>山河乡韵</h2><span>80 BPM &nbsp; · &nbsp; 4/4 &nbsp; · &nbsp; 96 小节</span></div>
+            <div class="timeline"><input id="seek" type="range" min="0" max="288" step=".05" value="0" aria-label="播放位置"></div>
             <div id="chapters" aria-label="乐段起点"></div>
-            <div class="row times"><span id="elapsed">00:00</span><span id="now" aria-live="off"></span><span>01:36</span></div>
+            <div class="row times"><span id="elapsed">00:00</span><span id="now" aria-live="off"></span><span>04:48</span></div>
             <div class="row player"><div class="buttons"><button id="restart" aria-label="从头开始" title="从头开始">↺</button><button id="play" aria-label="播放" title="播放"><span></span></button></div>
               <div class="modes"><label for="mode">试听</label><select id="mode"><option value="all">全乐团</option><option value="theme">主旋律</option><option value="backing">纯伴奏</option><option value="brass">低铜管组</option><option value="folk">民族乐器组</option><option value="perc">打击乐组</option><optgroup id="solos" label="单独听乐器"></optgroup></select></div>
             </div>
@@ -68,14 +67,14 @@
         <p>建议由学校或文化站邀请本地艺人示范唱腔、校正地域表达，提前约定课酬、署名和曲调使用范围。试点后，可以用实际开课次数、艺人获得的课酬和排练采用次数检验成效。以上为拟开展的实践，尚无收益统计。</p>
         <h2>这段音乐是怎样写成的</h2>
         <p>为 50 首参考作品各写一个音型，按权重分配 16 个乐句。每个地区有自己的和声顺序、句法、主奏和打击节奏。以西北为主时，低铜管强调重拍。以华南为主时，扬琴与铃鼓错开强拍。地区标签只描述本次编配，无法概括各地传统。</p>
-        <p>默认在第 13–15 小节引入江苏民歌《茉莉花》的旋律动机，重新安排节奏与配器，约占全曲 9.4%。取消勾选可听完全原创的版本。曲库试听不引用该片段。创编使用本地规则和采样，无需上传录音。</p>
+        <p>创编使用本地规则和采样，无需上传录音。每个乐段长度为原先的三倍：晨雾、乡音、隔岸、丰年、月归依次展开，全曲 96 小节、约 4 分 48 秒。</p>
         <p>二胡以独奏提琴采样配合滑音、共振与揉弦模拟，扬琴使用击弦琴采样，竹笛使用排箫采样，上低音号用大号音区与滤波近似。谱面按标注乐器编写。</p>
         <p>音频、MIDI 和乐谱共用一份音符表。默认 PDF 对应初始配比。改编后下载 MusicXML，用 MuseScore 打开即可另存为 PDF。选择乐器时导出的 WAV 与当前试听一致，MIDI 和总谱保留完整乐团。</p>
         <p><a href="assets/MS-Basic-LICENSE.md" id="credits" target="_blank" rel="noopener">音色来源与授权</a>　<a href="#studio">返回创编台</a></p>
       </article>
     </section>
   </main>
-  <footer class="wrap">乡音新奏　 /　乡村振兴主题论坛实践作品　 ·　离线版 2.0</footer>
+  <footer class="wrap">乡音新奏　 /　乡村振兴主题论坛实践作品　 ·　离线版 2.1</footer>
   <audio id="study" preload="none"></audio>
   <script src="src/compose.js"></script>
   <script src="src/score.js"></script>

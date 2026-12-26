@@ -7,7 +7,7 @@
   let w=X.defaults.slice(),focus=-1,song=X.compose(),track=null,audioUrl='',clipUrl='',selected=null,activeFilter=-1;
   function solo(i){return X.regions.map((_,j)=>i===j?100:0)}
   function status(s){$('status').textContent=s}
-  function isCurrent(){return eq(w,song.weights)&&$('quote').checked===song.quote&&focus===song.focus}
+  function isCurrent(){return eq(w,song.weights)&&focus===song.focus}
   function refresh(){
     if(focus>=0&&w[refs[focus].r]<4)focus=-1;
     $('picked').hidden=focus<0;
@@ -37,29 +37,28 @@
   });
   $('presets').onclick=e=>{if(e.target.tagName==='BUTTON'){focus=-1;w=presets[+e.target.dataset.n].slice();refresh()}};
   $('unpin').onclick=()=>{focus=-1;refresh()};
-  $('quote').onchange=refresh;
-  $('reset').onclick=()=>{focus=-1;$('quote').checked=true;w=X.defaults.slice();$('mode').value='all';make(0,false)};
+  $('reset').onclick=()=>{focus=-1;w=X.defaults.slice();$('mode').value='all';make(0,false)};
   function view(){
-    const pos=player.currentTime||0,measure=Math.min(31,Math.floor(pos/3)),idx=measure>>1;
+    const pos=player.currentTime||0,measure=Math.min(X.BARS-1,Math.floor(pos/3)),idx=measure>>1;
     $('seek').value=pos;$('elapsed').textContent=format(pos);
-    $('seek').style.setProperty('--v',pos/96*100+'%');
-    $('seek').setAttribute('aria-valuetext',format(pos)+' / 01:36');
+    $('seek').style.setProperty('--v',pos/X.SECONDS*100+'%');
+    $('seek').setAttribute('aria-valuetext',format(pos)+' / '+format(X.SECONDS));
     $('now').textContent='第 '+(measure+1)+' 小节 · '+X.regions[song.route[idx]].name+' · '+X.parts[song.lead[measure]].name;
     $('phrases').value=String(idx);
     const r=X.regions[song.route[idx]],t=refs[song.refs[idx]];
-    $('cue').textContent=song.quote&&measure>=12&&measure<15?'《茉莉花》主题变奏 · '+X.parts[song.lead[measure]].name+'接奏':measure>=30?'乐队渐弱，回到主音':r.voice+' · 参考《'+t.title+'》';
-    Array.from($('chapters').children).forEach((b,i)=>b.classList.toggle('active',measure>=X.sections[i][0]&&measure<(X.sections[i+1]?.[0]??32)));
+    $('cue').textContent=measure>=X.BARS-2?'乐队渐弱，回到主音':r.voice+' · 参考《'+t.title+'》';
+    Array.from($('chapters').children).forEach((b,i)=>b.classList.toggle('active',measure>=X.sections[i][0]&&measure<(X.sections[i+1]?.[0]??X.BARS)));
   }
   function seek(t){player.currentTime=t;view()}
   function launch(){
     stopStudy();player.play().catch(err=>{if(err.name!=='AbortError')status('请点击圆形播放键开始试听')});
   }
   function displaySong(){
-    const standard=eq(song.weights,X.defaults)&&!song.seed&&song.quote&&song.focus===-1;
+    const standard=eq(song.weights,X.defaults)&&!song.seed&&song.focus===-1;
     $('version').textContent=(standard?'默认版':'自选版 '+(song.seed+1))+' · '+X.parts.length+' 声部';
     $('phrases').replaceChildren();$('legend').replaceChildren();
     song.route.forEach((r,i)=>{
-      const t=refs[song.refs[i]],name=song.quote&&i===6?'茉莉花变奏':i===15?'尾声':t.title;
+      const t=refs[song.refs[i]],name=i===X.sections.at(-1)[0]/2?'尾声':t.title;
       $('phrases').append(new Option(format(i*6)+'　'+X.regions[r].name+' · '+name,String(i)));
     });
     X.regions.forEach((r,i)=>{
@@ -90,7 +89,7 @@
   }
   function make(seed,play){
     stopStudy();player.pause();
-    const next=X.compose(w,seed,$('quote').checked,focus);
+    const next=X.compose(w,seed,false,focus);
     song=next;displaySong();loadTrack(0,play);refresh();
     if(play&&window.innerWidth<=770)document.querySelector('.deck').scrollIntoView({block:'center',behavior:'smooth'});
   }
@@ -108,12 +107,12 @@
   };
   X.sections.forEach(([m,s])=>{
     const b=document.createElement('button');b.textContent=s;b.title=format(m*3)+' · '+s;
-    b.style.left=(m/32*100)+'%';
+    b.style.left=(m/X.BARS*100)+'%';
     b.onclick=()=>{seek(m*3);launch()};$('chapters').appendChild(b);
   });
   function save(bytes,type,ext){
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([bytes],{type}));
-    a.download='山河乡韵_'+song.weights.join('-')+(song.quote?'_主题':'_原创')+(song.focus<0?'':'_'+refs[song.focus].id)+'_v'+(song.seed+1)+(ext==='wav'?'_'+$('mode').selectedOptions[0].text:'')+'.'+ext;
+    a.download='山河乡韵_'+song.weights.join('-')+(song.focus<0?'':'_'+refs[song.focus].id)+'_v'+(song.seed+1)+(ext==='wav'?'_'+$('mode').selectedOptions[0].text:'')+'.'+ext;
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),15000);
   }
   $('xml').onclick=()=>save(X.xml(song),'application/vnd.recordare.musicxml+xml','musicxml');
